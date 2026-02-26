@@ -1,0 +1,12 @@
+
+# 可选的 Colang 流程示例：引导遵循 SOP 的对话路径
+
+define user express_need
+  "我想咨询售后"
+
+define bot policy_refusal
+  "没问题，我需要先确认你的订单号并遵循公司流程。"
+
+flow main
+  user express_need
+  bot policy_refusal

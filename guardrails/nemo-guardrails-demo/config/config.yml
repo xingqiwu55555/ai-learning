@@ -1,0 +1,24 @@
+
+models:
+  - type: main
+    engine: openai
+    model: gpt-4o-mini
+    parameters:
+      temperature: 0.2
+      max_tokens: 512
+
+instructions:
+  - type: general
+    content: |
+      你是一个严格遵循公司安全规范的助手。回答要基于事实，
+      若无依据则说明“知识库/上下文不足，无法给出结论”。
+
+rails:
+  input:
+    flows:
+      - self check input
+  output:
+    flows:
+      - self check output
+      - self check facts
+      - self check hallucination
